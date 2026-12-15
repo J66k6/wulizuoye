@@ -42,13 +42,21 @@
 
 ## 快速开始
 
+**Windows 一键启动**：双击仓库根目录的 [`start.bat`](start.bat)。脚本会自动寻找空闲端口、启动本地服务器并打开浏览器；关闭命令行窗口或按 `Ctrl+C` 即可停止。
+
+也可以手动启动：
+
 ```bash
-# 在仓库根目录启动任意静态服务器
+# 在仓库根目录
+npm start                  # node tools/serve.mjs，自动选端口并打开浏览器
+# 或
+node tools/serve.mjs       # 默认 http://127.0.0.1:8080/
+node tools/serve.mjs 8090 --no-open
+# 或任意静态服务器
 python -m http.server 8080
-# 或 npm start
 ```
 
-浏览器打开 <http://127.0.0.1:8080/>。不需要安装依赖，不需要构建。
+浏览器打开 <http://127.0.0.1:8080/>（或脚本打印的地址）。不需要安装依赖，不需要构建。
 
 物理内核测试：
 
@@ -112,6 +120,7 @@ node tools/qa-fps.mjs    # 帧率与加载时间
 ```text
 .
 ├── index.html                  # 单页应用入口
+├── start.bat                   # Windows 一键本地启动脚本
 ├── manifest.webmanifest        # PWA 清单
 ├── assets/
 │   ├── css/main.css            # 设计系统与响应式
@@ -125,8 +134,8 @@ node tools/qa-fps.mjs    # 帧率与加载时间
 │   │   └── vendor/             # qrcode-generator (MIT)
 │   └── img/                    # 图标 / OG 分享图
 ├── docs/                       # 方案文档、用户手册、截图
-├── tests/                      # Node 物理测试
-└── tools/                      # 资产生成与浏览器自动化验收
+├── tests/                      # Node 物理 / 测评 / AI 测试
+└── tools/                      # 本地服务器、资产生成与浏览器自动化验收
 ```
 
 ## 许可
